@@ -5,6 +5,10 @@ import Products from "./pages/Products";
 import AddProduct from "./pages/AddProduct";
 import Footer from "./components/Footer";
 import ProductDetails from "./pages/ProductDetails";
+import Login from "./pages/Login";
+import Dashboard from "./pages/Dashboard";
+import OrderHistory from "./pages/OrderHistory";
+import ProtectedRoutes from "./config/ProtectedRoutes";
 
 const App = () => {
   return (
@@ -17,6 +21,23 @@ const App = () => {
           <Route path="/products" element={<Products />} />
           <Route path="/add-product" element={<AddProduct />} />
           <Route path="/productDetails/:id" element={<ProductDetails />} />
+          <Route path="/login" element={<Login />} />
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoutes>
+                <Dashboard />
+              </ProtectedRoutes>
+            }
+          />
+          <Route
+            path="/order-history"
+            element={
+              <ProtectedRoutes>
+                <OrderHistory />
+              </ProtectedRoutes>
+            }
+          />
         </Routes>
 
         <Footer />

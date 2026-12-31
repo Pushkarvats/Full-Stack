@@ -41,17 +41,7 @@ const ProductDetails = () => {
           </div>
         </div>
       ) : (
-        <div>
-            <div className="w-full h-[90vh]  border flex justify-center items-center">
-              <div>
-                <img src={product.image} alt={product.title} />
-              </div>
-                <div className="flex flex-col  gap-5">
-                  <h1>{product.title}</h1>
-                  <p>{product.description}</p>
-                  <p>Price: ${product.price.toFixed(2)}</p>
-                </div>
-            </div>
+        <div>{product.title}
         </div>
       )}
     </>
